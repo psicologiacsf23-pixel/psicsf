@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Psi UCSF · Licenciatura en Psicología</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2ee;
+  --bg2: #edeae4;
+  --surface: #ffffff;
+  --border: rgba(0,0,0,0.1);
+  --text: #1a1814;
+  --muted: #6b6760;
+  --accent: #3d2fa0;
+  --accent2: #7c6ef0;
+  --accent-bg: #eeedfe;
+  --green: #0f6e56;
+  --green-bg: #e1f5ee;
+  --amber: #854f0b;
+  --amber-bg: #faeeda;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.6; min-height: 100vh; }
+
+/* NAV */
+nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 24px; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; }
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo { width: 32px; height: 32px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.nav-logo svg { width: 18px; height: 18px; fill: white; }
+.nav-title { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--text); }
+.nav-anon { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 5px; background: var(--bg); padding: 5px 10px; border-radius: 20px; border: 1px solid var(--border); }
+
+/* HERO */
+.hero { background: var(--surface); border-bottom: 1px solid var(--border); padding: 36px 24px 28px; }
+.hero h1 { font-family: 'DM Serif Display', serif; font-size: 32px; font-weight: 400; color: var(--text); margin-bottom: 6px; }
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+.search-box { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; max-width: 440px; transition: border-color 0.2s; }
+.search-box:focus-within { border-color: var(--accent); }
+.search-box svg { width: 16px; height: 16px; stroke: var(--muted); flex-shrink: 0; }
+.search-box input { border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); outline: none; flex: 1; }
+.search-box input::placeholder { color: var(--muted); }
+
+/* STATS */
+.stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border); background: var(--surface); }
+.stat { padding: 14px 20px; border-right: 1px solid var(--border); text-align: center; }
+.stat:last-child { border-right: none; }
+.stat-n { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--accent); }
+.stat-l { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* YEAR TABS */
+.year-tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; padding: 0 24px; gap: 0; }
+.year-tab { padding: 12px 18px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; background: none; border-top: none; border-left: none; border-right: none; font-family: 'DM Sans', sans-serif; transition: color 0.15s; }
+.year-tab:hover { color: var(--text); }
+.year-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* CONTENT */
+.content-area { padding: 20px 24px; }
+.year-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.year-grid.active { display: grid; }
+
+/* MATERIA CARD */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: box-shadow 0.2s, transform 0.15s; }
+.card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); transform: translateY(-1px); }
+.card-head { padding: 14px 16px 10px; border-bottom: 1px solid var(--border); }
+.card-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 7px; line-height: 1.4; }
+.card-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+.tag { font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 20px; letter-spacing: 0.02em; }
+.tag-anual { background: var(--accent-bg); color: var(--accent); }
+.tag-cuat { background: var(--amber-bg); color: var(--amber); }
+.tag-regular { background: #fbeaf0; color: #993556; }
+.tag-libre { background: var(--green-bg); color: var(--green); }
+.card-body { padding: 10px 16px; display: flex; flex-direction: column; gap: 6px; }
+.section-row { display: flex; align-items: center; gap: 9px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; background: transparent; width: 100%; text-align: left; font-family: 'DM Sans', sans-serif; transition: background 0.15s; }
+.section-row:hover { background: var(--bg); }
+.section-row svg { width: 15px; height: 15px; flex-shrink: 0; }
+.section-label { font-size: 12px; color: var(--muted); flex: 1; }
+.section-count { font-size: 11px; color: var(--muted); background: var(--bg2); padding: 1px 7px; border-radius: 10px; }
+.card-foot { padding: 10px 16px; border-top: 1px solid var(--border); display: flex; gap: 7px; }
+.btn-sm { font-size: 11px; font-weight: 500; padding: 5px 11px; border-radius: 7px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 4px; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.btn-sm:hover { background: var(--bg); color: var(--text); }
+.btn-sm svg { width: 12px; height: 12px; }
+
+/* MODAL */
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+.overlay.open { display: flex; }
+.modal { background: var(--surface); border-radius: 16px; width: 100%; max-width: 420px; overflow: hidden; border: 1px solid var(--border); }
+.modal-head { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.modal-head h3 { font-family: 'DM Serif Display', serif; font-size: 18px; font-weight: 400; }
+.modal-close { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 22px; line-height: 1; padding: 0; }
+.modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+.field label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
+.field input, .field textarea, .field select {
+  width: 100%; font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 12px; outline: none; transition: border-color 0.2s;
+}
+.field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); }
+.field textarea { resize: vertical; min-height: 90px; }
+.field-row { display: flex; gap: 10px; }
+.field-row .field { flex: 1; }
+.anon-note { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); background: var(--bg); border-radius: 8px; padding: 8px 12px; }
+.anon-note svg { width: 13px; height: 13px; flex-shrink: 0; stroke: var(--muted); }
+.modal-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+.btn-cancel { font-family: 'DM Sans', sans-serif; font-size: 13px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; }
+.btn-primary { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; padding: 8px 20px; border-radius: 8px; border: none; background: var(--accent); color: white; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background 0.15s; }
+.btn-primary:hover { background: #3225a0; }
+.btn-primary:disabled { background: var(--muted); cursor: not-allowed; }
+.btn-primary svg { width: 13px; height: 13px; }
+
+/* PANEL EXPERIENCIAS */
+.exp-panel { display: none; }
+.exp-panel.open { display: block; }
+.exp-panel-head { padding: 16px 24px; border-bottom: 1px solid var(--border); background: var(--surface); display: flex; align-items: center; gap: 12px; }
+.exp-back { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 5px 12px; font-family: 'DM Sans', sans-serif; font-size: 12px; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 5px; }
+.exp-back svg { width: 13px; height: 13px; }
+.exp-panel-title { font-family: 'DM Serif Display', serif; font-size: 18px; }
+.exp-list { padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+.exp-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.exp-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+.exp-nota { font-size: 11px; font-weight: 500; padding: 2px 9px; border-radius: 20px; background: var(--green-bg); color: var(--green); }
+.exp-anio { font-size: 11px; color: var(--muted); }
+.exp-text { font-size: 13px; color: var(--text); line-height: 1.65; }
+.exp-empty { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; }
+.exp-empty svg { width: 40px; height: 40px; stroke: var(--border); margin-bottom: 12px; display: block; margin-left: auto; margin-right: auto; }
+.loading { text-align: center; padding: 30px; color: var(--muted); font-size: 13px; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--text); color: white; padding: 10px 20px; border-radius: 8px; font-size: 13px; z-index: 999; transition: transform 0.3s ease; pointer-events: none; white-space: nowrap; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* SEARCH RESULTS */
+#search-view { display: none; }
+#search-view.active { display: block; }
+.search-header { padding: 12px 24px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--border); }
+.search-grid { padding: 20px 24px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+@media (max-width: 600px) {
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 24px; }
+  .content-area { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+    </div>
+    <span class="nav-title">Psi UCSF</span>
+  </a>
+  <div class="nav-anon">
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a8.38 8.38 0 0 1 13 0"/><line x1="18" y1="6" x2="18" y2="12"/><line x1="21" y1="9" x2="15" y2="9"/></svg>
+    Modo anónimo
+  </div>
+</nav>
+
+<div id="main-view">
+  <div class="hero">
+    <h1>Licenciatura en <em>Psicología</em></h1>
+    <p>Universidad Católica de Santa Fe · Plan 2019 · 3780 hs · Resúmenes y experiencias de finales</p>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="buscador" placeholder="Buscar materia…" oninput="buscar(this.value)">
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-n">48</div><div class="stat-l">Materias</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">Años</div></div>
+    <div class="stat"><div class="stat-n" id="cnt-resumenes">0</div><div class="stat-l">Resúmenes</div></div>
+    <div class="stat"><div class="stat-n" id="cnt-exp">0</div><div class="stat-l">Experiencias</div></div>
+  </div>
+
+  <div id="search-view">
+    <div class="search-header" id="search-header"></div>
+    <div class="search-grid" id="search-grid"></div>
+  </div>
+
+  <div id="tabs-view">
+    <div class="year-tabs">
+      <button class="year-tab active" onclick="showYear(0,this)">1° año</button>
+      <button class="year-tab" onclick="showYear(1,this)">2° año</button>
+      <button class="year-tab" onclick="showYear(2,this)">3° año</button>
+      <button class="year-tab" onclick="showYear(3,this)">4° año</button>
+      <button class="year-tab" onclick="showYear(4,this)">5° año</button>
+    </div>
+    <div class="content-area">
+      <div id="grid-0" class="year-grid active"></div>
+      <div id="grid-1" class="year-grid"></div>
+      <div id="grid-2" class="year-grid"></div>
+      <div id="grid-3" class="year-grid"></div>
+      <div id="grid-4" class="year-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL EXPERIENCIAS -->
+<div id="exp-panel" class="exp-panel">
+  <div class="exp-panel-head">
+    <button class="exp-back" onclick="cerrarPanel()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      Volver
+    </button>
+    <span class="exp-panel-title" id="exp-panel-title"></span>
+  </div>
+  <div class="exp-list" id="exp-list"></div>
+</div>
+
+<!-- MODAL SUBIR PDF -->
+<div class="overlay" id="modal-pdf">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Subir resumen</h3>
+      <button class="modal-close" onclick="cerrarModal('modal-pdf')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Materia</label>
+        <input type="text" id="pdf-materia" readonly>
+      </div>
+      <div class="field">
+        <label>Título del resumen</label>
+        <input type="text" id="pdf-titulo" placeholder="Ej: Resumen unidad 3 – Freud">
+      </div>
+      <div class="field">
+        <label>Link de Google Drive (compartido)</label>
+        <input type="url" id="pdf-link" placeholder="https://drive.google.com/file/d/...">
+      </div>
+      <div class="anon-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Se publica de forma anónima. No se registran datos personales.
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="cerrarModal('modal-pdf')">Cancelar</button>
+      <button class="btn-primary" onclick="guardarPdf()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+        Publicar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EXPERIENCIA FINAL -->
+<div class="overlay" id="modal-final">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>Contar tu final</h3>
+      <button class="modal-close" onclick="cerrarModal('modal-final')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Materia</label>
+        <input type="text" id="final-materia" readonly>
+      </div>
+      <div class="field">
+        <label>¿Cómo fue el final?</label>
+        <textarea id="final-texto" placeholder="Contá tu experiencia: qué preguntaron, cómo se portaron los profes, qué temas cayeron, tips para los que vienen…"></textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Nota (opcional)</label>
+          <select id="final-nota">
+            <option value="">No indicar</option>
+            <option>4</option><option>5</option><option>6</option>
+            <option>7</option><option>8</option><option>9</option><option>10</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Año que rendiste</label>
+          <select id="final-anio">
+            <option>2026</option><option>2025</option><option>2024</option>
+            <option>2023</option><option>2022</option>
+          </select>
+        </div>
+      </div>
+      <div class="anon-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Tu relato se publica 100% anónimo.
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="cerrarModal('modal-final')">Cancelar</button>
+      <button class="btn-primary" id="btn-enviar-final" onclick="guardarFinal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Publicar
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API = "https://script.google.com/macros/s/AKfycbzi_LUpkP16oRP0gBq1sLlxJHpUhjOxUGKkWULiB1zgkXexH1MpLxHm_OoYw8St_Vey/exec";
+
+const MATERIAS = [
+  { año:0, nombre:"Curso de Iniciación Universitaria", reg:"Anual", cursado:"Libre" },
+  { año:0, nombre:"Taller I", reg:"Anual", cursado:"Libre" },
+  { año:0, nombre:"Taller II", reg:"Anual", cursado:"Libre" },
+  { año:0, nombre:"Inglés (suficiencia)", reg:"Anual", cursado:"Libre" },
+  { año:0, nombre:"Biología", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:0, nombre:"Estadística", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:0, nombre:"Filosofía", reg:"Anual", cursado:"Regular" },
+  { año:0, nombre:"Introducción a la Investigación Científica", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:0, nombre:"Introducción a la Psicología", reg:"Anual", cursado:"Libre" },
+  { año:0, nombre:"Optativa I", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:0, nombre:"Pedagogía", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:0, nombre:"Psicolingüística", reg:"Anual", cursado:"Libre" },
+  { año:0, nombre:"Psicología Evolutiva I", reg:"Anual", cursado:"Libre" },
+  { año:0, nombre:"Sociología", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:1, nombre:"Antropología Filosófica", reg:"Anual", cursado:"Regular" },
+  { año:1, nombre:"Bases Biológicas de la Conducta I", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:1, nombre:"Bases Biológicas de la Conducta II", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:1, nombre:"Métodos de Investigación cuanti/cualitativos", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:1, nombre:"Optativa II", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:1, nombre:"Psicología de la Personalidad I", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:1, nombre:"Psicología de la Personalidad II", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:1, nombre:"Psicología Evolutiva II", reg:"Anual", cursado:"Libre" },
+  { año:1, nombre:"Psicología Social", reg:"Anual", cursado:"Libre" },
+  { año:1, nombre:"Teología Dogmática I", reg:"Anual", cursado:"Regular" },
+  { año:2, nombre:"Problemática Sociocultural Contemporánea", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:2, nombre:"Psicología Educacional", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:2, nombre:"Psicología Organizacional", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:2, nombre:"Psicología de las Empresas", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:2, nombre:"Psicología Profunda", reg:"Anual", cursado:"Libre" },
+  { año:2, nombre:"Psicología Social de grupos y comunidades", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:2, nombre:"Psicometría", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:2, nombre:"Psicopatología", reg:"Anual", cursado:"Libre" },
+  { año:2, nombre:"Técnicas de Evaluación Psicológica", reg:"Anual", cursado:"Libre" },
+  { año:2, nombre:"Teología Dogmática II", reg:"Anual", cursado:"Regular" },
+  { año:3, nombre:"Electiva I", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:3, nombre:"Electiva II", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:3, nombre:"Mediación y Facilitación de Procesos", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:3, nombre:"Psicología Jurídica y Forense", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:3, nombre:"Psicología Preventiva", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:3, nombre:"Psicoterapias", reg:"Anual", cursado:"Libre" },
+  { año:3, nombre:"Seminario de Investigación", reg:"Anual", cursado:"Libre" },
+  { año:3, nombre:"Técnicas de Selección y Orientación Profesional", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:3, nombre:"Teología Moral y Doctrina Social de la Iglesia", reg:"Anual", cursado:"Regular" },
+  { año:4, nombre:"Psicología Clínica de Adultos y Gerontes", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:4, nombre:"Psicología Clínica de Niños y Adolescentes", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:4, nombre:"Psicología Clínica de Parejas y Familias", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:4, nombre:"Ética y Deontología Profesional", reg:"Cuatrimestral", cursado:"Libre" },
+  { año:4, nombre:"Práctica Profesional Supervisada", reg:"Cuatrimestral", cursado:"Regular" },
+  { año:4, nombre:"Trabajo de Integración Final", reg:"Cuatrimestral", cursado:"Libre" },
+];
+
+let experiencias = [];
+let resumenes = [];
+
+function svgIcon(name) {
+  const icons = {
+    file: `<svg viewBox="0 0 24 24" fill="none" stroke="#3d2fa0" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+    chat: `<svg viewBox="0 0 24 24" fill="none" stroke="#0f6e56" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+    upload: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>`,
+    plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+    chevron: `<svg viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>`,
+  };
+  return icons[name] || '';
+}
+
+function makeCard(m) {
+  const tagReg = m.reg === "Anual"
+    ? `<span class="tag tag-anual">Anual</span>`
+    : `<span class="tag tag-cuat">Cuatrimestral</span>`;
+  const tagCursado = m.cursado === "Regular"
+    ? `<span class="tag tag-regular">Regular</span>`
+    : `<span class="tag tag-libre">Libre</span>`;
+  const cntExp = experiencias.filter(e => e.materia === m.nombre).length;
+  const cntPdf = resumenes.filter(r => r.materia === m.nombre).length;
+  const nombreSafe = m.nombre.replace(/'/g, "\\'");
+  return `<div class="card">
+    <div class="card-head">
+      <div class="card-name">${m.nombre}</div>
+      <div class="card-tags">${tagReg}${tagCursado}</div>
+    </div>
+    <div class="card-body">
+      <button class="section-row" onclick="verResumenes('${nombreSafe}')">
+        ${svgIcon('file')}
+        <span class="section-label">Resúmenes y apuntes</span>
+        <span class="section-count">${cntPdf}</span>
+        ${svgIcon('chevron')}
+      </button>
+      <button class="section-row" onclick="verExperiencias('${nombreSafe}')">
+        ${svgIcon('chat')}
+        <span class="section-label">Experiencias de finales</span>
+        <span class="section-count">${cntExp}</span>
+        ${svgIcon('chevron')}
+      </button>
+    </div>
+    <div class="card-foot">
+      <button class="btn-sm" onclick="abrirPdf('${nombreSafe}')">
+        ${svgIcon('upload')} Subir PDF
+      </button>
+      <button class="btn-sm" onclick="abrirFinal('${nombreSafe}')">
+        ${svgIcon('plus')} Contar final
+      </button>
+    </div>
+  </div>`;
+}
+
+function renderGrids() {
+  for (let i = 0; i < 5; i++) {
+    const g = document.getElementById('grid-' + i);
+    g.innerHTML = MATERIAS.filter(m => m.año === i).map(makeCard).join('');
+  }
+  document.getElementById('cnt-exp').textContent = experiencias.length;
+  document.getElementById('cnt-resumenes').textContent = resumenes.length;
+}
+
+function showYear(n, btn) {
+  document.querySelectorAll('.year-grid').forEach((g, i) => g.classList.toggle('active', i === n));
+  document.querySelectorAll('.year-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function buscar(q) {
+  const sv = document.getElementById('search-view');
+  const tv = document.getElementById('tabs-view');
+  if (!q.trim()) {
+    sv.classList.remove('active');
+    tv.style.display = '';
+    return;
+  }
+  const res = MATERIAS.filter(m => m.nombre.toLowerCase().includes(q.toLowerCase()));
+  document.getElementById('search-header').textContent = `${res.length} resultado${res.length !== 1 ? 's' : ''} para "${q}"`;
+  document.getElementById('search-grid').innerHTML = res.map(makeCard).join('');
+  sv.classList.add('active');
+  tv.style.display = 'none';
+}
+
+function verExperiencias(nombre) {
+  document.getElementById('main-view').style.display = 'none';
+  const panel = document.getElementById('exp-panel');
+  panel.classList.add('open');
+  document.getElementById('exp-panel-title').textContent = nombre;
+  const list = document.getElementById('exp-list');
+  const exps = experiencias.filter(e => e.materia === nombre);
+  if (exps.length === 0) {
+    list.innerHTML = `<div class="exp-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <p>Todavía no hay experiencias para esta materia.</p>
+      <p style="font-size:12px;margin-top:6px;">¡Sé el primero en contar cómo fue tu final!</p>
+    </div>`;
+  } else {
+    list.innerHTML = exps.map(e => {
+      const nota = e.nota ? `<span class="exp-nota">Nota: ${e.nota}</span>` : '';
+      const anio = e.año_cursada ? `<span class="exp-anio">${e.año_cursada}</span>` : '';
+      return `<div class="exp-card">
+        <div class="exp-meta">${nota}${anio}</div>
+        <div class="exp-text">${e.experiencia}</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+function verResumenes(nombre) {
+  document.getElementById('main-view').style.display = 'none';
+  const panel = document.getElementById('exp-panel');
+  panel.classList.add('open');
+  document.getElementById('exp-panel-title').textContent = nombre + ' · Resúmenes';
+  const list = document.getElementById('exp-list');
+  const pdfs = resumenes.filter(r => r.materia === nombre);
+  if (pdfs.length === 0) {
+    list.innerHTML = `<div class="exp-empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <p>Todavía no hay resúmenes para esta materia.</p>
+    </div>`;
+  } else {
+    list.innerHTML = pdfs.map(r => `<div class="exp-card">
+      <div class="exp-meta"><span class="exp-nota">${r.titulo || 'Resumen'}</span></div>
+      <a href="${r.link}" target="_blank" style="font-size:13px;color:var(--accent);">Descargar PDF →</a>
+    </div>`).join('');
+  }
+}
+
+function cerrarPanel() {
+  document.getElementById('exp-panel').classList.remove('open');
+  document.getElementById('main-view').style.display = '';
+}
+
+function abrirFinal(nombre) {
+  document.getElementById('final-materia').value = nombre;
+  document.getElementById('final-texto').value = '';
+  document.getElementById('final-nota').value = '';
+  document.getElementById('modal-final').classList.add('open');
+}
+
+function abrirPdf(nombre) {
+  document.getElementById('pdf-materia').value = nombre;
+  document.getElementById('pdf-titulo').value = '';
+  document.getElementById('pdf-link').value = '';
+  document.getElementById('modal-pdf').classList.add('open');
+}
+
+function cerrarModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+async function guardarFinal() {
+  const materia = document.getElementById('final-materia').value;
+  const experiencia = document.getElementById('final-texto').value.trim();
+  const nota = document.getElementById('final-nota').value;
+  const anio = document.getElementById('final-anio').value;
+  if (!experiencia) { toast('Escribí tu experiencia antes de publicar'); return; }
+  const btn = document.getElementById('btn-enviar-final');
+  btn.disabled = true;
+  btn.textContent = 'Enviando…';
+  try {
+    await fetch(API, {
+      method: 'POST',
+      body: JSON.stringify({ tipo: 'final', materia, experiencia, nota, anio }),
+      mode: 'no-cors'
+    });
+    experiencias.push({ materia, experiencia, nota, año_cursada: anio });
+    cerrarModal('modal-final');
+    renderGrids();
+    toast('¡Experiencia publicada! Gracias por colaborar 🙌');
+  } catch(err) {
+    toast('Error al enviar. Intentá de nuevo.');
+  }
+  btn.disabled = false;
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Publicar`;
+}
+
+async function guardarPdf() {
+  const materia = document.getElementById('pdf-materia').value;
+  const titulo = document.getElementById('pdf-titulo').value.trim();
+  const link = document.getElementById('pdf-link').value.trim();
+  if (!titulo || !link) { toast('Completá el título y el link'); return; }
+  try {
+    await fetch(API, {
+      method: 'POST',
+      body: JSON.stringify({ tipo: 'pdf', materia, titulo, link }),
+      mode: 'no-cors'
+    });
+    resumenes.push({ materia, titulo, link });
+    cerrarModal('modal-pdf');
+    renderGrids();
+    toast('¡Resumen publicado!');
+  } catch(err) {
+    toast('Error al enviar. Intentá de nuevo.');
+  }
+}
+
+async function cargarDatos() {
+  try {
+    const res = await fetch(API + '?t=' + Date.now());
+    const data = await res.json();
+    experiencias = data.filter(r => r.tipo === 'final' || !r.tipo || r.experiencia);
+    resumenes = data.filter(r => r.tipo === 'pdf' && r.link);
+  } catch(e) {
+    experiencias = [];
+    resumenes = [];
+  }
+  renderGrids();
+}
+
+document.querySelectorAll('.overlay').forEach(el => {
+  el.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+});
+
+cargarDatos();
+</script>
+</body>
+</html>
